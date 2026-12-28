@@ -30,8 +30,6 @@ void insertLastKonsultasi(ListKonsultasi &LK, adrKonsultasi p){
 }
 
 bool isRelasiExist(ListKonsultasi LK, int id, string noRM) {
-    // I.S. LK mungkin kosong
-    // F.S. true jika ada konsultasi antara dokter id dan pasien noRM
     bool ada = false;
     adrKonsultasi r = LK.first;
     while (r != NULL && !ada) {
@@ -42,9 +40,6 @@ bool isRelasiExist(ListKonsultasi LK, int id, string noRM) {
 }
 
 void deleteKonsultasiTertentu(ListKonsultasi &LK, int id, string noRM, string tanggal) {
-    // I.S. LK mungkin kosong
-    // F.S. konsultasi dokter id dengan pasien noRM pada tanggal tersebut terhapus
-    //      jika ada lebih dari satu yang cocok, hanya yang pertama yang dihapus
     adrKonsultasi r = LK.first;
     while (r != NULL && !(r->dokter->info.id == id && r->pasien->info.noRM == noRM
                           && r->info.tanggal == tanggal)) {

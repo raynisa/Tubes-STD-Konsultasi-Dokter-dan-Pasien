@@ -42,7 +42,14 @@ void insertLastKonsultasi(ListKonsultasi &LK, adrKonsultasi p);
     F.S. Elemen p ditambahkan ke dalam list sebagai elemen terakhir. */
 
 bool isRelasiExist(ListKonsultasi LK, int id, string noRM);
+/*  I.S. LK mungkin kosong
+    F.S. true jika ada konsultasi antara dokter id dan pasien noRM */
+
 void deleteKonsultasiTertentu(ListKonsultasi &LK, int id, string noRM, string tanggal);
+/*  I.S. LK mungkin kosong
+    F.S. konsultasi dokter id dengan pasien noRM pada tanggal tersebut terhapus
+         jika ada lebih dari satu yang cocok, hanya yang pertama yang dihapus */
+
 void deleteKonsultasiByDokter(ListKonsultasi &LK, int id);
 void deleteKonsultasiByPasien(ListKonsultasi &LK, string noRM);
 /*  I.S. Terdefinisi list konsultasi LK dan string noRM.

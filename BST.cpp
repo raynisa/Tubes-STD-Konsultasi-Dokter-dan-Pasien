@@ -6,14 +6,10 @@
 using namespace std;
 
 void createTree(adrNode &root) {
-    // I.S. root sembarang
-    // F.S. root tree kosong
     root = NULL;
 }
 
 adrNode createNode(string noRM, string nama, int usia) {
-    // I.S. data pasien terdefinisi
-    // F.S. mengembalikan alamat node baru
     adrNode p = new Node;
     p->info.noRM = noRM;
     p->info.nama = nama;
@@ -24,9 +20,6 @@ adrNode createNode(string noRM, string nama, int usia) {
 }
 
 void insertNode(adrNode &root, adrNode p) {
-    // I.S. root mungkin kosong, p node baru
-    // F.S. p masuk ke tree terurut berdasarkan noRM
-    //      jika noRM sudah ada, tree tidak berubah
     if (root == NULL) {
         root = p;
     } else if (p->info.noRM < root->info.noRM) {
@@ -37,8 +30,6 @@ void insertNode(adrNode &root, adrNode p) {
 }
 
 adrNode searchNode(adrNode root, string noRM) {
-    // I.S. root mungkin kosong
-    // F.S. mengembalikan alamat node dengan noRM yang dicari, atau NULL
     if (root == NULL || root->info.noRM == noRM) {
         return root;
     } else if (noRM < root->info.noRM) {
@@ -49,9 +40,6 @@ adrNode searchNode(adrNode root, string noRM) {
 }
 
 void deleteNode(adrNode &root, string noRM) {
-    // I.S. root mungkin kosong
-    // F.S. node dengan noRM terhapus dan tree tetap terurut
-    //      jika noRM tidak ada, tree tidak berubah
     if (root != NULL) {
         if (noRM < root->info.noRM) {
             deleteNode(root->left, noRM);
@@ -83,8 +71,6 @@ void printNode(adrNode p) {
 }
 
 void printInOrder(adrNode root) {
-    // I.S. root mungkin kosong
-    // F.S. data pasien tampil dengan urutan kiri, akar, kanan (noRM menaik)
     if (root != NULL) {
         printInOrder(root->left);
         printNode(root);
@@ -93,8 +79,6 @@ void printInOrder(adrNode root) {
 }
 
 void printPreOrder(adrNode root) {
-    // I.S. root mungkin kosong
-    // F.S. data pasien tampil dengan urutan akar, kiri, kanan
     if (root != NULL) {
         printNode(root);
         printPreOrder(root->left);
@@ -103,8 +87,6 @@ void printPreOrder(adrNode root) {
 }
 
 void printPostOrder(adrNode root) {
-    // I.S. root mungkin kosong
-    // F.S. data pasien tampil dengan urutan kiri, kanan, akar
     if (root != NULL) {
         printPostOrder(root->left);
         printPostOrder(root->right);
@@ -113,9 +95,6 @@ void printPostOrder(adrNode root) {
 }
 
 Pasien getMinValue(adrNode root) {
-    // I.S. root mungkin kosong
-    // F.S. mengembalikan pasien dengan noRM terkecil
-    //      jika tree kosong, noRM dan nama berisi "" dan usia 0
     Pasien hasil;
     hasil.noRM = "";
     hasil.nama = "";
@@ -130,9 +109,6 @@ Pasien getMinValue(adrNode root) {
 }
 
 Pasien getMaxValue(adrNode root) {
-    // I.S. root mungkin kosong
-    // F.S. mengembalikan pasien dengan noRM terbesar
-    //      jika tree kosong, noRM dan nama berisi "" dan usia 0
     Pasien hasil;
     hasil.noRM = "";
     hasil.nama = "";
@@ -147,8 +123,6 @@ Pasien getMaxValue(adrNode root) {
 }
 
 int getHeight(adrNode root) {
-    // I.S. root mungkin kosong
-    // F.S. mengembalikan jumlah level tree (tree kosong = 0, hanya akar = 1)
     if (root == NULL) {
         return 0;
     } else {
@@ -163,8 +137,6 @@ int getHeight(adrNode root) {
 }
 
 int countNode(adrNode root) {
-    // I.S. root mungkin kosong
-    // F.S. mengembalikan jumlah node pada tree
     if (root == NULL) {
         return 0;
     } else {
@@ -173,8 +145,6 @@ int countNode(adrNode root) {
 }
 
 void printRiwayatPasien(adrNode root, ListKonsultasi LK, string noRM) {
-    // I.S. root dan LK mungkin kosong
-    // F.S. data pasien noRM beserta seluruh riwayat konsultasinya tampil
     adrNode p = searchNode(root, noRM);
     if (p == NULL) {
         cout << "Pasien tidak ditemukan" << endl;

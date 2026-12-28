@@ -15,59 +15,55 @@ struct Node {
 };
 
 void createTree(adrNode &root);
-/*  I.S. root sembarang
-    F.S. root tree kosong */
+/*  I.S. -
+    F.S. Terbentuk tree kosong dengan root bernilai nullptr. */
 
 adrNode createNode(string noRM, string nama, int usia);
-/*  I.S. data pasien terdefinisi
-    F.S. mengembalikan alamat node baru */
+/*  I.S. Terdefinisi string noRM dan nama, serta int usia.
+    F.S. Mengembalikan node baru dengan info noRM, nama, dan usia dimasukkan, serta left dan right bernilai nullptr. */
 
 void insertNode(adrNode &root, adrNode p);
-/*  I.S. root mungkin kosong, p node baru
-    F.S. p masuk ke tree terurut berdasarkan noRM
-         jika noRM sudah ada, tree tidak berubah */
+/*  I.S. Terdefinisi root BST yang mungkin kosong dan node p.
+    F.S. Node p ditambahkan ke dalam tree terurut berdasarkan noRM. Jika noRM sudah ada, tree tidak berubah. */
 
 adrNode searchNode(adrNode root, string noRM);
-/*  I.S. root mungkin kosong
-    F.S. mengembalikan alamat node dengan noRM yang dicari, atau NULL */
+/*  I.S. Terdefinisi root BST yang mungkin kosong dan string noRM.
+    F.S. Mengembalikan alamat node dengan noRM yang sesuai, atau nullptr apabila tidak ditemukan. */
 
 void deleteNode(adrNode &root, string noRM);
-/*  I.S. root mungkin kosong
-    F.S. node dengan noRM terhapus dan tree tetap terurut
-         jika noRM tidak ada, tree tidak berubah */
+/*  I.S. Terdefinisi root BST yang mungkin kosong dan string noRM.
+    F.S. Jika node dengan noRM ditemukan, node tersebut dihapus dan tree tetap terurut. Jika tidak, tree tidak berubah. */
 
 void printInOrder(adrNode root);
-/*  I.S. root mungkin kosong
-    F.S. data pasien tampil dengan urutan kiri, akar, kanan (noRM menaik) */
+/*  I.S. Terdefinisi root BST yang mungkin kosong.
+    F.S. Menampilkan data pasien dengan urutan kiri, akar, kanan (noRM menaik). */
 
 void printPreOrder(adrNode root);
-/*  I.S. root mungkin kosong
-    F.S. data pasien tampil dengan urutan akar, kiri, kanan */
+/*  I.S. Terdefinisi root BST yang mungkin kosong.
+    F.S. Menampilkan data pasien dengan urutan akar, kiri, kanan. */
 
 void printPostOrder(adrNode root);
-/*  I.S. root mungkin kosong
-    F.S. data pasien tampil dengan urutan kiri, kanan, akar */
+/*  I.S. Terdefinisi root BST yang mungkin kosong.
+    F.S. Menampilkan data pasien dengan urutan kiri, kanan, akar. */
 
 Pasien getMinValue(adrNode root);
-/*  I.S. root mungkin kosong
-    F.S. mengembalikan pasien dengan noRM terkecil
-         jika tree kosong, noRM dan nama berisi "" dan usia 0 */
+/*  I.S. Terdefinisi root BST yang mungkin kosong.
+    F.S. Mengembalikan data pasien dengan noRM terkecil. Jika tree kosong, noRM dan nama berisi "" serta usia bernilai 0. */
 
 Pasien getMaxValue(adrNode root);
-/*  I.S. root mungkin kosong
-    F.S. mengembalikan pasien dengan noRM terbesar
-         jika tree kosong, noRM dan nama berisi "" dan usia 0 */
+/*  I.S. Terdefinisi root BST yang mungkin kosong.
+    F.S. Mengembalikan data pasien dengan noRM terbesar. Jika tree kosong, noRM dan nama berisi "" serta usia bernilai 0. */
 
 int getHeight(adrNode root);
-/*  I.S. root mungkin kosong
-    F.S. mengembalikan jumlah level tree (tree kosong = 0, hanya akar = 1) */
+/*  I.S. Terdefinisi root BST yang mungkin kosong.
+    F.S. Mengembalikan jumlah level tree (tree kosong bernilai 0, hanya akar bernilai 1). */
 
 int countNode(adrNode root);
-/*  I.S. root mungkin kosong
-    F.S. mengembalikan jumlah node pada tree */
+/*  I.S. Terdefinisi root BST yang mungkin kosong.
+    F.S. Mengembalikan total node pada tree. */
 
 void printRiwayatPasien(adrNode root, ListKonsultasi LK, string noRM);
-/*  I.S. root dan LK mungkin kosong
-    F.S. data pasien noRM beserta seluruh riwayat konsultasinya tampil */
+/*  I.S. Terdefinisi root BST dan list konsultasi LK yang mungkin kosong, serta string noRM.
+    F.S. Menampilkan data pasien noRM beserta seluruh riwayat konsultasinya. */
 
 #endif // BST_H_INCLUDED

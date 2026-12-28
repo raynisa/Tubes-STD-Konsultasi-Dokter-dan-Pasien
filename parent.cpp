@@ -6,15 +6,11 @@
 using namespace std;
 
 void createListDokter(ListDokter &LD) {
-    // I.S. LD sembarang
-    // F.S. LD list dokter kosong
     LD.first = NULL;
     LD.last = NULL;
 }
 
 adrDokter createElemenDokter(int id, string nama, string spesialisasi, string hari_praktik) {
-    // I.S. data dokter terdefinisi
-    // F.S. mengembalikan alamat elemen dokter baru
     adrDokter p = new elemenDokter;
     p->info.id = id;
     p->info.nama = nama;
@@ -26,8 +22,6 @@ adrDokter createElemenDokter(int id, string nama, string spesialisasi, string ha
 }
 
 void insertFirstDokter(ListDokter &LD, adrDokter p) {
-    // I.S. LD mungkin kosong, p elemen baru
-    // F.S. p menjadi elemen pertama LD
     if (LD.first == NULL) {
         LD.first = p;
         LD.last = p;
@@ -39,8 +33,6 @@ void insertFirstDokter(ListDokter &LD, adrDokter p) {
 }
 
 adrDokter searchDokter(ListDokter LD, int idDokter) {
-    // I.S. LD mungkin kosong
-    // F.S. mengembalikan alamat dokter dengan id = idDokter, atau NULL
     adrDokter p = LD.first;
     while (p != NULL && p->info.id != idDokter) {
         p = p->next;
@@ -49,8 +41,6 @@ adrDokter searchDokter(ListDokter LD, int idDokter) {
 }
 
 void deleteDokter(ListDokter &LD, ListKonsultasi &LK, int idDokter) {
-    // I.S. LD dan LK mungkin kosong
-    // F.S. dokter idDokter beserta seluruh konsultasinya terhapus
     adrDokter p = searchDokter(LD, idDokter);
     if (p == NULL) {
         cout << "Dokter tidak ditemukan" << endl;
@@ -75,8 +65,6 @@ void deleteDokter(ListDokter &LD, ListKonsultasi &LK, int idDokter) {
 }
 
 void displayListDokter(ListDokter LD) {
-    // I.S. LD mungkin kosong
-    // F.S. seluruh data dokter tampil di layar
     adrDokter p = LD.first;
     if (p == NULL) {
         cout << "Data dokter kosong" << endl;
@@ -91,8 +79,6 @@ void displayListDokter(ListDokter LD) {
 }
 
 void displayDokterWithPasien(ListDokter LD, ListKonsultasi LK) {
-    // I.S. LD dan LK mungkin kosong
-    // F.S. setiap dokter tampil beserta konsultasi pasiennya
     adrDokter p = LD.first;
     if (p == NULL) {
         cout << "Data dokter kosong" << endl;
@@ -119,8 +105,6 @@ void displayDokterWithPasien(ListDokter LD, ListKonsultasi LK) {
 }
 
 int countDokter(ListDokter LD) {
-    // I.S. LD mungkin kosong
-    // F.S. mengembalikan jumlah dokter
     int n = 0;
     adrDokter p = LD.first;
     while (p != NULL) {
@@ -131,8 +115,6 @@ int countDokter(ListDokter LD) {
 }
 
 int countPasienDokter(ListKonsultasi LK, int idDokter) {
-    // I.S. LK mungkin kosong
-    // F.S. mengembalikan jumlah pasien berbeda yang ditangani dokter idDokter
     int n = 0;
     adrKonsultasi r = LK.first;
     while (r != NULL) {

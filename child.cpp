@@ -87,6 +87,7 @@ void displayPasienWithDokter(ListPasien LP, ListKonsultasi LK){
         int nomor = 1;
         while (p != nullptr){
             int totalKonsul = countDokterPasien(LK, p->info.noRM);
+            cout << "------------------------------------------------------------" << endl;
             cout << nomor << ". No RM: " << p->info.noRM << " | Nama: " << p->info.nama << " | Usia: " << p->info.usia << " | Jumlah Konsultasi: " << totalKonsul << endl;
 
             adrKonsultasi q = LK.first;
@@ -95,7 +96,7 @@ void displayPasienWithDokter(ListPasien LP, ListKonsultasi LK){
             while (q != nullptr) {
                 if (q->pasien != nullptr && q->pasien->info.noRM == p->info.noRM) {
                     relasi = true;
-                    cout << "RIWAYAT KONSULTASI" << endl;
+                    cout << "Riwayat konsultasi:" << endl;
                     cout << noKonsul << ".) Tanggal: " << q->info.tanggal;
                     if (q->dokter != nullptr) {
                         cout << " | Dokter: " << q->dokter->info.nama << "(" << q->dokter->info.spesialisasi << ")";
@@ -114,6 +115,7 @@ void displayPasienWithDokter(ListPasien LP, ListKonsultasi LK){
             p = p->next;
             nomor = nomor + 1;
         }
+        cout << "------------------------------------------------------------" << endl;
     }
 }
 

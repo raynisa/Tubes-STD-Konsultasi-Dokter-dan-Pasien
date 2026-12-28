@@ -43,8 +43,8 @@ int main()
         cout << "14. Pendapatan Klinik per Dokter" << endl;
         cout << "15. Hapus Konsultasi Tertentu" << endl;
         cout << "16. Traversal & Info BST" << endl;
-        cout << endl << "0. Keluar" << endl;
-        cout << "Pilih menu: ";
+        cout << "0. Keluar" << endl;
+        cout << endl << "Pilih menu: ";
         cin >> pilihan;
 
         if (pilihan == 1) {

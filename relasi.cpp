@@ -67,8 +67,6 @@ void deleteKonsultasiTertentu(ListKonsultasi &LK, int id, string noRM, string ta
 }
 
 void deleteKonsultasiByDokter(ListKonsultasi &LK, int id) {
-    // I.S. LK mungkin kosong
-    // F.S. seluruh konsultasi milik dokter dengan ID id terhapus
     adrKonsultasi r = LK.first;
     while (r != NULL) {
         adrKonsultasi berikut = r->next;   // simpan dulu sebelum r dihapus
@@ -118,8 +116,6 @@ void deleteKonsultasiByPasien(ListKonsultasi &LK, string noRM){
 }
 
 bool cekHariPraktik(adrDokter p, string hari) {
-    // I.S. p mungkin NULL, hari terdefinisi
-    // F.S. true jika hari termasuk hari praktik dokter p
     bool praktik = false;
     if (p != NULL && hari != "") {
         praktik = p->info.hari_praktik.find(hari) != string::npos;

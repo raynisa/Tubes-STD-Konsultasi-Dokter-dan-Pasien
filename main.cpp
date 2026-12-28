@@ -48,15 +48,33 @@ int main()
         cin >> pilihan;
 
         if (pilihan == 1) {
-
+            int id;
+            string nama, spesialisasi, hari_praktik;
+            cout << "ID Dokter       : ";
+            cin >> id;
+            cout << "Nama            : ";
+            cin >> nama;
+            cout << "Spesialisasi    : ";
+            cin >> spesialisasi;
+            cout << "Hari Praktik    : ";
+            cin >> hari_praktik;
+            adrDokter p = createElemenDokter(id, nama, spesialisasi, hari_praktik);
+            insertFirstDokter(LD, p);
         } else if (pilihan == 2) {
-
+            displayListDokter(LD);
         } else if (pilihan == 3) {
-
+            displayDokterWithPasien(LD, LK);
         } else if (pilihan == 4) {
-
+            int id;
+            cout << "Total Dokter: " << countDokter(LD) << endl;
+            cout << "Masukkan ID Dokter untuk cek jumlah pasien: ";
+            cin >> id;
+            cout << "Jumlah pasien dokter (" << id << "): " << countPasienDokter(LK, id) << endl;
         } else if (pilihan == 5) {
-
+            int id;
+            cout << "Masukkan ID Dokter yang ingin dihapus: ";
+            cin >> id;
+            deleteDokter(LD, LK, id);
         } else if (pilihan == 6) {
             string noRM, nama;
             int usia;

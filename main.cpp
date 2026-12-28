@@ -104,15 +104,43 @@ int main()
             cin >> noRM;
             deletePasien(LP, LK, root, noRM);
         } else if (pilihan == 12) {
-
+            string noRM;
+            cout << "No RM Pasien : ";
+            cin >> noRM;
+            printRiwayatPasien(root, LK, noRM);
         } else if (pilihan == 13) {
-
+            displayTopDokterPerSpesialisasi(LD, LK);
         } else if (pilihan == 14) {
-
+            displayPendapatanPerDokter(LD, LK);
         } else if (pilihan == 15) {
-
+            int id;
+            string noRM, tanggal;
+            cout << "ID Dokter          : ";
+            cin >> id;
+            cout << "No RM Pasien       : ";
+            cin >> noRM;
+            cout << "Tanggal Konsultasi : ";
+            cin >> tanggal;
+            deleteKonsultasiTertentu(LK, id, noRM, tanggal);
         } else if (pilihan == 16) {
-
+            if (root == NULL) {
+                cout << "Data BST kosong." << endl;
+            } else {
+                cout << "In-Order:" << endl;
+                printInOrder(root);
+                cout << endl << "Pre-Order:" << endl;
+                printPreOrder(root);
+                cout << endl << "Post-Order:" << endl;
+                printPostOrder(root);
+            
+                Pasien pMin = getMinValue(root);
+                Pasien pMax = getMaxValue(root);
+                cout << endl << "Info BST:" << endl;
+                cout << "Jumlah node    : " << countNode(root) << endl;
+                cout << "Tinggi tree    : " << getHeight(root) << endl;
+                cout << "No RM terkecil : " << pMin.noRM << " (" << pMin.nama << ")" << endl;
+                cout << "No RM terbesar : " << pMax.noRM << " (" << pMax.nama << ")" << endl;
+            }
         } else if (pilihan == 0) {
             cout << "Program selesai." << endl;
         } else {

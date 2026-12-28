@@ -63,8 +63,6 @@ void deleteNode(adrNode &root, string noRM) {
 }
 
 void printNode(adrNode p) {
-    // I.S. p tidak NULL
-    // F.S. data pasien pada node p tampil di layar
     cout << "No RM: " << p->info.noRM
          << " | Nama: " << p->info.nama
          << " | Usia: " << p->info.usia << endl;

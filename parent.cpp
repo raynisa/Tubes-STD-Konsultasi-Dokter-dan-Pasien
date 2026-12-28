@@ -38,7 +38,7 @@ adrDokter searchDokter(ListDokter LD, int idDokter) {
         p = p->next;
     }
     return p;
-}
+} 
 
 void deleteDokter(ListDokter &LD, ListKonsultasi &LK, int idDokter) {
     adrDokter p = searchDokter(LD, idDokter);
@@ -136,8 +136,6 @@ int countPasienDokter(ListKonsultasi LK, int idDokter) {
 }
 
 int countKonsultasiDokter(ListKonsultasi LK, int idDokter) {
-    // I.S. LK mungkin kosong
-    // F.S. mengembalikan jumlah konsultasi dokter idDokter
     int n = 0;
     adrKonsultasi r = LK.first;
     while (r != NULL) {
@@ -150,8 +148,6 @@ int countKonsultasiDokter(ListKonsultasi LK, int idDokter) {
 }
 
 void displayTopDokterPerSpesialisasi(ListDokter LD, ListKonsultasi LK) {
-    // I.S. LD dan LK mungkin kosong
-    // F.S. tampil dokter dengan konsultasi terbanyak pada tiap spesialisasi
     adrDokter p = LD.first;
     if (p == NULL) {
         cout << "Data dokter kosong" << endl;
@@ -190,8 +186,6 @@ void displayTopDokterPerSpesialisasi(ListDokter LD, ListKonsultasi LK) {
 }
 
 void displayPendapatanPerDokter(ListDokter LD, ListKonsultasi LK) {
-    // I.S. LD dan LK mungkin kosong
-    // F.S. tampil total pendapatan klinik dari tiap dokter
     adrDokter p = LD.first;
     if (p == NULL) {
         cout << "Data dokter kosong" << endl;
